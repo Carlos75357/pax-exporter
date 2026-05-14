@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Pax History Exporter",
+  "version": "1.0",
+  "description": "Exporta eventos y conversaciones de Pax Historia",
+
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "downloads"
+  ],
+
+  "host_permissions": [
+    "*://*.paxhistoria.co/*",
+    "*://paxhistoria.co/*"
+  ],
+
+  "action": {
+    "default_popup": "popup.html"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.paxhistoria.co/*",
+        "*://paxhistoria.co/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
